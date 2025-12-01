@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Add Product{% endblock %}
+
+{% block navbar %}
+{% include 'admin/navbar_admin.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Add New Product</h2>
+
+    <form method="POST" action="/admin/add-item" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="name">Product Name:</label>
+            <input type="text" id="name" name="name" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" class="form-control" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category:</label>
+            <input type="text" id="category" name="category" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label for="price">Price:</label>
+            <input type="number" id="price" step="0.01" name="price" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label for="image">Product Image:</label>
+            <input type="file" id="image" name="image" accept="image/*" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Product</button>
+    </form>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="/admin-dashboard" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

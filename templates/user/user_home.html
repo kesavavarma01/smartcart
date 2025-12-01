@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block navbar %}
+{% include 'user/navbar_user.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron bg-light p-5 rounded">
+            <h1 class="display-4">Welcome, {{ user_name }}!</h1>
+            <p class="lead">Explore our wide range of products and manage your shopping experience.</p>
+            <hr class="my-4">
+            <p>Start browsing products or check your cart.</p>
+            <a class="btn btn-primary btn-lg" href="/user/products" role="button">Browse Products</a>
+            <a class="btn btn-secondary btn-lg" href="/user/cart" role="button">View Cart ({{ (session.get('cart') or {}) | length }})</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

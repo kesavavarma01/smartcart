@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Profile{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-content">
+        <!-- Profile Image Section -->
+        <div class="profile-image-section">
+            <div class="profile-image-wrapper">
+                {% if admin.profile_image %}
+                    <img src="/static/uploads/admin_profiles/{{ admin.profile_image }}" 
+                         alt="Profile Image" class="profile-image">
+                {% else %}
+                    <div class="no-profile-image">
+                        <i class="fas fa-user-circle"></i>
+                        <p>No Profile Image</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Profile Form Section -->
+        <div class="profile-form-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Admin Profile</h2>
+                </div>
+                <div class="card-body">
+                    <!-- Flash Messages -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                      {% for category, message in messages %}
+                        <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">
+                            {{ message }}
+                        </div>
+                      {% endfor %}
+                    {% endwith %}
+
+                    <form method="POST" action="/admin/profile" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="name">Name:</label>
+                            <input type="text" id="name" name="name" value="{{ admin.name }}" 
+                                   class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" value="{{ admin.email }}" 
+                                   class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">New Password (optional):</label>
+                            <input type="password" id="password" name="password" class="form-control">
+                            <small class="form-text">Leave blank to keep current password</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profile_image">Upload New Profile Image (optional):</label>
+                            <input type="file" id="profile_image" name="profile_image" 
+                                   class="form-control" accept="image/*">
+                            <small class="form-text">Supported formats: JPG, PNG, GIF</small>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                            <a href="/admin-dashboard" class="btn btn-secondary">Back to Dashboard</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Product Details{% endblock %}
+
+{% block navbar %}
+{% include 'admin/navbar_admin.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="product-details-container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card product-details-card">
+                <div class="card-header text-center">
+                    <h2 class="card-title mb-0">Product Details</h2>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <img src="/static/uploads/product_images/{{ product.image }}" alt="{{ product.name }}" class="product-image img-fluid rounded">
+                    </div>
+                    <div class="product-info">
+                        <div class="info-row">
+                            <strong class="info-label">Name:</strong>
+                            <span class="info-value">{{ product.name }}</span>
+                        </div>
+                        <div class="info-row">
+                            <strong class="info-label">Description:</strong>
+                            <span class="info-value">{{ product.description }}</span>
+                        </div>
+                        <div class="info-row">
+                            <strong class="info-label">Category:</strong>
+                            <span class="info-value category-badge">{{ product.category }}</span>
+                        </div>
+                        <div class="info-row">
+                            <strong class="info-label">Price:</strong>
+                            <span class="info-value price-highlight">₹{{ product.price }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <a href="/admin/item-list" class="btn btn-secondary">Back to List</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

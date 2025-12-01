@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Payment{% endblock %}
+
+{% block navbar %}
+{% include 'user/navbar_user.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="card payment-card">
+            <div class="card-header text-center">
+                <h2 class="mb-0">
+                    <i class="fas fa-credit-card me-2"></i>
+                    Complete Your Payment
+                </h2>
+            </div>
+            <div class="card-body text-center">
+                <div class="payment-amount mb-4">
+                    <h3 class="text-primary mb-3">Total Amount</h3>
+                    <div class="amount-display">
+                        <span class="currency-symbol">₹</span>
+                        <span class="amount-value">{{ amount }}</span>
+                    </div>
+                </div>
+
+                <div class="payment-info mb-4">
+                    <p class="text-muted mb-3">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        Secure payment powered by Razorpay
+                    </p>
+                    <div class="payment-features">
+                        <span class="badge bg-success me-2">
+                            <i class="fas fa-lock me-1"></i>SSL Encrypted
+                        </span>
+                        <span class="badge bg-info">
+                            <i class="fas fa-check-circle me-1"></i>Verified
+                        </span>
+                    </div>
+                </div>
+
+                <button id="rzp-button" class="btn btn-payment btn-lg w-100">
+                    <i class="fas fa-credit-card me-2"></i>
+                    Pay Now Securely
+                </button>
+
+                <div class="payment-note mt-3">
+                    <small class="text-muted">
+                        By proceeding, you agree to our terms and conditions
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Razorpay Checkout Script -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+var options = {
+    "key": "{{ key_id }}",
+    "amount": "{{ amount * 100 }}",
+    "currency": "INR",
+    "name": "SmartCart",
+    "description": "Order Payment",
+    "order_id": "{{ order_id }}",
+    "handler": function (response){
+        // Build a small form and POST to server for verification
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = "/verify-payment";
+
+        var fields = {
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_signature: response.razorpay_signature
+        };
+
+        for (var name in fields) {
+            var input = document.createElement("input");
+            input.type = "hidden";
+            input.name = name;
+            input.value = fields[name];
+            form.appendChild(input);
+        }
+
+        document.body.appendChild(form);
+        form.submit();
+    },
+    "prefill": {
+        // optionally prefill user info
+    }
+};
+
+var rzp = new Razorpay(options);
+document.getElementById('rzp-button').onclick = function(e){
+    rzp.open();
+    e.preventDefault();
+}
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+{% endblock %}

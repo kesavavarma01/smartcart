@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Product Details{% endblock %}
+
+{% block navbar %}
+{% include 'user/navbar_user.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <img src="/static/uploads/product_images/{{ product.image }}" class="img-fluid rounded" alt="{{ product.name }}">
+    </div>
+    <div class="col-md-6">
+        <h2>{{ product.name }}</h2>
+        <p><strong>Description:</strong> {{ product.description }}</p>
+        <p><strong>Category:</strong> {{ product.category }}</p>
+        <p><strong>Price:</strong> ₹{{ product.price }}</p>
+        <form action="/user/add-to-cart/{{ product.product_id }}" method="GET" class="d-inline">
+            <button type="submit" class="btn btn-success">Add to Cart</button>
+        </form>
+        <a href="/user/products" class="btn btn-secondary">Back to Products</a>
+    </div>
+</div>
+{% endblock %}
